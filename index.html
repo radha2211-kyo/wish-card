@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+
+    /* 🌌 Background Image */
+    background: url("bg.jpeg") no-repeat center center/cover;
+}
+
+/* ✨ Sparkle Stars */
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite;
+}
+
+@keyframes twinkle {
+    0%,100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+/* Card */
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.9);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+h1 {
+    color: #7b2cbf;
+}
+
+/* Button */
+.btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background: #7b2cbf;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* 🎂 Cake Animation */
+.cake {
+    font-size: 60px;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* 💜 Floating Hearts */
+.heart {
+    position: absolute;
+    color: #b266ff;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* 💌 Typing Effect */
+.typing {
+    overflow: hidden;
+    white-space: normal;   /* ✅ allow text to wrap */
+    border-right: 2px solid #7b2cbf;
+    width: 0;
+    display: inline-block; /* important for animation */
+    animation: typing 4s steps(50, end) forwards, blink 0.7s infinite;
+    color: #5a189a;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* 🎁 Popup Overlay */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🎁 Popup Box */
+.popup {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    animation: popupScale 0.3s ease;
+}
+
+@keyframes popupScale {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.popup h2 {
+    color: #7b2cbf;
+}
+
+.popup button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: none;
+    background: #7b2cbf;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<audio id="music" autoplay loop muted>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎵 Music Button -->
+<button id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+<style>
+#musicBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #7b2cbf;      /* purple */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(123, 44, 191, 0.6);
+    transition: 0.3s;
+}
+
+/* hover effect */
+#musicBtn:hover {
+    background: #5a189a;
+    transform: scale(1.1);
+}
+</style>
+
+<script>
+window.addEventListener("load", () => {
+    const music = document.getElementById("music");
+
+    setTimeout(() => {
+        music.muted = false;
+        music.play().catch(() => {
+            console.log("Autoplay blocked");
+        });
+    }, 2000);
+});
+
+function toggleMusic() {
+    const music = document.getElementById("music");
+    const btn = document.getElementById("musicBtn");
+
+    if (music.paused) {
+        music.play();
+        btn.innerText = "⏸";
+    } else {
+        music.pause();
+        btn.innerText = "🎵";
+    }
+}
+</script>
+<script>
+document.body.addEventListener("click", function () {
+    document.getElementById("music").play();
+}, { once: true });
+</script>
+
+<div class="card">
+    <div class="cake">🎂</div>
+    <h1>💜 Many More Happy Returns of the Day 💜</h1>
+    <p>Life la meet panna person la nee romba spl.
+        Na unna apipom contact la vaishukanum nanaisha but now memory la erupa 
+        unna miss panna pora therinum but atha accept panna mudiya 
+        nee ena kovam aprom childish aprom ellam pathuruka 
+        till nee ena judge panna thu ila. 
+        Na unna miss panna kudathu nanaikura but ne ......... 
+        I crossed all the boundary for u and 
+        atha nanaishu happy ya feel pannura 
+        nee life la success yaganum nanaika atha na pakkanum 
+        pakkura distance la eru 
+        aprom naraiya alagana memory kuduthuruka 
+        I will carry it to my grave atha 
+        enata eruntha nalla erukum because atha pathi unta pesa mudinum 
+        Ilana ena mind la nanae pesikuva so it live inside me 
+        Circket enaku romba pidikum 
+        nee circket player solum pothu seriously I was shocked enaku 
+        player meet pannanum aasai but u r player aprom 
+        the best part is u r secret keeper and good listener 
+        atha main ya unna miss panna kudathu nanaika 
+        Romba sanda poduvom but Athuvum solve yagum 
+        Every year na unnaku bday wish pannanum aasa padura 
+        Mudinuma theriyala but I will remember ur b'day 
+        unnaku gift panna pidikathula so etha try panna save panni vaishuko
+        may be in future etha msg ya pakkalam 
+        (spelling mistake la eruntha adjust panniko ) hehe 💜</p>
+    <button class="btn" onclick="showPopup()">✨✨✨</button>
+</div>
+
+<!-- 🎁 Popup -->
+<div class="popup-overlay" id="popup">
+    <div class="popup">
+        <h2>💜 💜</h2>
+        <p class="typing">
+            May your birthday be filled with happiness, love, and unforgettable moments ✨
+        </p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+/* 🎵 Auto-play fix */
+window.onload = function() {
+    document.getElementById("music").play().catch(() => {});
+};
+
+/* 🎁 Popup */
+function showPopup() {
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+/* ✨ Create Stars */
+for (let i = 0; i < 100; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(star);
+}
+
+/* 💜 Floating Hearts */
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💜";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
